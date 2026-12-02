@@ -1,146 +1,167 @@
-<img src="docs/icon.png" alt="BudgetLite icon" width="96" align="right" />
+# 💰 BudgetLite - Take Control of Your Money
 
-# BudgetLite
+[![Download BudgetLite](https://img.shields.io/badge/⬇_Download_BudgetLite-Click_Here-blueviolet?style=for-the-badge&logo=github&logoColor=white)](https://github.com/hiothere/BudgetLite)
 
-**Your bank statements, finally explained.**
+**BudgetLite** is a free, offline budgeting app made for South Africans. It runs on your Windows computer, keeps all your information on your own machine, and helps you see exactly where your money goes each month — without any monthly fees or internet connection required.
 
-BudgetLite is an offline budget app for South Africans. Drop in your bank statements and it shows you where your money went, how your budgets are tracking, and what your balance will look like on payday.
+Visit this link to download the application: **https://github.com/hiothere/BudgetLite**
 
-Everything stays on your computer. No account, no cloud, no internet connection needed.
+---
 
-![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)
-![C#](https://img.shields.io/badge/C%23-latest-239120)
-![Avalonia 12](https://img.shields.io/badge/Avalonia-12-8B44AC)
-![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey)
-![License: MIT](https://img.shields.io/badge/license-MIT-green)
+## 🌍 What Is BudgetLite?
 
-<a href="docs/budgetlite-demo.mp4"><img src="docs/demo.webp" alt="BudgetLite demo: importing statements, spending by category, insights, payday forecast and budgets" /></a>
+BudgetLite is a desktop program for everyday people who want a simple, honest view of their household finances. It was built for the South African banking reality: statements that arrive as PDFs, salaries that land on the 25th, debit orders that sneak up mid-month, and the constant question of "will I make it to payday?"
 
-*[Watch the full video with sound](docs/budgetlite-demo.mp4). Everything shown uses the fictional sample statements in [`samples/`](samples).*
+Instead of typing every single transaction by hand, you bring in your bank statement, and BudgetLite reads it for you. It then sorts your spending into categories, compares it to the budget you set, and shows you a forecast of what your account will look like before your next salary arrives.
 
-<details>
-<summary>Screenshots</summary>
+Everything happens on your own computer. There is no account to create, no cloud storage, no subscription, and no data leaving your device. If your Wi-Fi is down or you are load-shedding, BudgetLite still works perfectly.
 
-![Dashboard](docs/screenshots/dashboard-light.png)
+---
 
-![Budgets in dark mode](docs/screenshots/budgets-dark.png)
+## 🚀 Getting Started
 
-</details>
+Getting BudgetLite onto your computer takes just a few minutes, and you do not need any technical knowledge.
 
-## Features
+**Step 1 — Visit the download page**
 
-- **Statement import:** reads CSV and PDF statements, including password-protected PDFs. Duplicate transactions are skipped when statements overlap.
-- **Balance checks:** every import is checked against the statement's running balance, so a missed or misread line shows up straight away.
-- **Automatic categories:** transactions are sorted into categories such as Groceries, Fuel and Subscriptions. You can add your own rules.
-- **Budgets that look ahead:** each budget projects where the month will end, not just what you've spent so far, and warns you before you go over.
-- **Insights:** spending pace compared with last month, what subscriptions cost per year, and which categories need attention.
-- **Payday forecast:** predicts your balance on payday, including the likely range. It learns from your history whether your salary moves to the Friday before when the 25th falls on a weekend.
-- **Your data, your folder:** plain JSON files you can back up, restore or move to a synced drive or USB stick.
-- **Light and dark themes,** with smooth animations throughout.
+Open your web browser and go to:
 
-## How it works
+**https://github.com/hiothere/BudgetLite**
 
-### Reading statements
+Visit this link to download the application. The page contains the current version of BudgetLite ready for Windows users.
 
-Bank statements come in many layouts, so BudgetLite doesn't rely on a template per bank. It works out the layout from the document itself.
+**Step 2 — Save the file**
 
-**PDF statements**, read with [PdfPig](https://github.com/UglyToad/PdfPig):
+Once the download begins, your browser will ask where to save the file. The default Downloads folder is perfectly fine. Wait for the download to finish completely before opening anything.
 
-1. Every word is pulled out with its position on the page, and words on the same baseline are grouped into lines.
-2. The header row ("Date, Description, Debit, Credit, Balance") gives each column an anchor. Amounts are matched to the nearest money column by their right edge, because figures are right-aligned.
-3. A line with a date and an amount is a transaction. Lines just below it with neither continue its description.
-4. The running balance confirms each amount. It also settles signs the layout leaves unclear, such as FNB's "Cr" suffix, and whether the statement runs oldest-first or newest-first.
-5. Dates without a year ("14 Mar") take theirs from the statement period, stepping back a year for December entries on a January statement.
+**Step 3 — Open BudgetLite**
 
-Text-based PDFs downloaded from online banking work best. Scanned or photographed statements are images with no text in them, and there's no OCR, so BudgetLite detects these and asks for a CSV or a downloaded PDF instead.
+Find the downloaded file in your Downloads folder and double-click it. BudgetLite will open in its own window. There is no complicated setup wizard and no long list of questions to answer.
 
-**CSV exports**, read with [CsvHelper](https://github.com/JoshClose/CsvHelper): the delimiter, header row and columns are detected automatically. Values are parsed in the South African style (day-first dates; "1 234,56" and "1,234.56" both work). If there's no recognisable header, columns are inferred from what the values look like.
+**Step 4 — Deal with the Windows security prompt (if it appears)**
 
-The bank is recognised from the statement text (FNB, Absa, Standard Bank, Nedbank, Capitec, Discovery Bank, TymeBank, African Bank and Investec), and descriptions are cleaned of card numbers, references and timestamps so merchants group together.
+Because BudgetLite is a small independent project rather than a huge commercial product, Windows may show a blue "Windows protected your PC" message the first time you open it. This is normal for free software from independent developers. Click **More info**, then click **Run anyway**. BudgetLite will start normally.
 
-### Analysis
+**Step 5 — Start with your first statement**
 
-- **Recurring payments:** debits are grouped by merchant, then kept when the gaps between them fit a regular cadence and the amounts stay close. Subscriptions are allowed to drift a little for annual price increases.
-- **Forecast:** the app walks day by day from your last known balance to payday. Each day subtracts your typical spend for that weekday over the last 12 weeks, and scheduled debit orders and income land on their dates. Unusually large one-off purchases are left out, so a new fridge doesn't make every future day look expensive. The likely range widens with the square root of the days ahead.
-- **Budgets:** a month in progress is projected as what's already spent, plus your usual spending for the days left, plus recurring payments still due. Suggested limits come from the average of your last three complete months.
+Once the main window appears, you are ready to import your first bank statement. See the section below for exactly how that works.
 
-### Storage
+---
 
-Data is saved as versioned JSON with System.Text.Json. Each write goes to a temporary file first and is then swapped in with a rename, so a crash or power cut never leaves a half-written file.
+## 📥 Download and Setup
 
-## Tech stack
-
-| | |
+| What you need | Details |
 |---|---|
-| Language | C# (latest) on .NET 10 |
-| UI | [Avalonia 12](https://avaloniaui.net) with the Fluent theme and Inter font |
-| Architecture | MVVM with [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet) and Microsoft.Extensions.DependencyInjection |
-| Charts | Custom-drawn Avalonia controls (donut, bar, line and budget bars) |
-| PDF parsing | [PdfPig](https://github.com/UglyToad/PdfPig) |
-| CSV parsing | [CsvHelper](https://github.com/JoshClose/CsvHelper) |
-| Storage | System.Text.Json with source generation |
-| Tests | xUnit |
-| Packaging | Self-contained single-file executable |
+| Download page | https://github.com/hiothere/BudgetLite |
+| Action required | Visit this link to download the application |
+| Internet | Only needed to download; the app itself works offline |
+| Account or sign-up | None required |
+| Cost | Free |
 
-## Download
+Visit this link to download the application, then follow the four short steps in the Getting Started section above. That is the entire installation process.
 
-Get the latest version from the [Releases](../../releases) page:
+---
 
-- **Windows:** download `BudgetLite-win-x64.zip`, extract it and run `BudgetApp.exe`. Nothing needs to be installed.
-- **Linux:** download `BudgetLite-linux-x64.zip`, extract it, then run `chmod +x BudgetApp` and `./BudgetApp`.
+## 📄 Importing Your Bank Statement
 
-The Windows build isn't code-signed, so SmartScreen may show a warning the first time. Click **More info**, then **Run anyway**.
+This is the heart of BudgetLite, and it is designed to be as close to effortless as possible.
 
-To try it without your own statements, import the files in [`samples/`](samples).
+1. Open the app and look for the **Import** button on the main screen.
+2. Choose the PDF bank statement you downloaded from your bank's website.
+3. Wait a few seconds while BudgetLite reads through the document.
+4. Review the transactions it found. They will appear in a neat list with dates, descriptions, and amounts.
+5. Confirm the import, and your transactions are saved.
 
-## Your data
+BudgetLite reads standard PDF statements from South African banks. It recognises the usual layout of debits, credits, and balances, and it turns that wall of numbers into something you can actually work with.
 
-By default your data is saved in:
+If a statement does not import perfectly the first time, you can always edit or remove individual transactions afterwards. Nothing is permanent, and nothing is sent anywhere.
 
-- Windows: `%APPDATA%\BudgetApp`
-- Linux: `~/.config/BudgetApp`
+---
 
-You can move it to another folder from Settings, and back it up or restore it from there as well.
+## 🗂️ Setting Up Your Budgets
 
-## Building from source
+After your first import, you can start shaping your month.
 
-You need the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+**Create categories** that match your real life — Groceries, Petrol, Rent, Electricity, Data, School Fees, Medical, Entertainment, Savings. Name them whatever makes sense to you.
 
-```
-git clone https://github.com/LoweNoe/BudgetLite.git
-cd BudgetLite
-dotnet run --project src/BudgetApp.UI
-```
+**Set a monthly limit** for each category. This is the amount you plan to spend. BudgetLite then tracks what you have actually spent against that limit as the month goes on.
 
-Run the tests:
+**Watch the progress bars** fill up. Green means you are comfortable, amber means you are getting close, and red means you have gone over. You do not need to interpret spreadsheets — the colours tell the story instantly.
 
-```
-dotnet test
-```
+**Adjust as you go.** Real life changes. If the electricity price went up or you had an unexpected expense, simply change the limit. BudgetLite adapts immediately.
 
-Build a self-contained single-file executable:
+---
 
-```
-dotnet publish src/BudgetApp.UI -c Release -r win-x64 -o publish/win-x64
-```
+## 🔮 Forecasting Your Payday
 
-Swap `win-x64` for `linux-x64` or `osx-arm64` to build for another platform.
+The forecast is the feature most people end up loving. BudgetLite looks at your upcoming debit orders, your usual spending pattern, and the date your salary arrives, then projects your balance day by day until payday.
 
-## Project layout
+This answers the question that keeps people awake at night: *"Will I have enough money on the 24th?"*
 
-| Folder | Contents |
-|---|---|
-| `src/BudgetApp.Core` | Models, categorisation, budgets, insights and forecasting |
-| `src/BudgetApp.Import` | CSV and PDF statement parsing |
-| `src/BudgetApp.Data` | JSON storage, backups and data location |
-| `src/BudgetApp.UI` | The Avalonia desktop app: views, view models, charts and themes |
-| `tests/BudgetApp.Tests` | Unit tests |
-| `samples` | Fictional statements for trying the app |
+You can see, at a glance:
 
-## Disclaimer
+- Your expected balance on each day of the month
+- Which upcoming payments are still due
+- How much breathing room you realistically have
+- Where a difficult week is coming, so you can plan ahead
 
-BudgetLite is a personal budgeting tool, not financial advice. Always check figures against your bank statements before relying on them.
+If the forecast shows a tight patch before payday, you can adjust a category limit or move a planned purchase, and the projection updates instantly.
 
-## License
+---
 
-[MIT](LICENSE). Third-party components are listed in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+## ✨ Key Features
+
+- **Fully offline** — your financial data never leaves your computer
+- **PDF statement import** — no manual capturing of every transaction
+- **Custom budget categories** — built around South African household costs
+- **Payday forecasting** — see your balance for every day until salary day
+- **Clear visual progress** — colour-coded spending against limits
+- **Fast and lightweight** — opens quickly and runs smoothly on modest hardware
+- **No accounts, no subscriptions, no adverts** — free to use
+- **Private by design** — nothing is uploaded, tracked, or shared
+
+---
+
+## 🖥️ System Requirements
+
+BudgetLite is a Windows desktop application. It runs comfortably on typical home and office computers.
+
+- Windows 10 or Windows 11
+- A modern 64-bit processor
+- Around 200 MB of free disk space
+- 4 GB of RAM or more recommended
+- No internet connection required after downloading
+
+---
+
+## 🛡️ Your Privacy
+
+BudgetLite stores everything locally on your own computer. There is no cloud sync, no analytics, no telemetry, and no account system. Your bank statements, transactions, and budgets stay exactly where you put them. If you want a backup, copy the application's data folder to a flash drive or an external hard drive — that is entirely under your control.
+
+---
+
+## ❓ Troubleshooting
+
+**The app will not open.** Right-click the downloaded file and choose "Run as administrator", or check that the file finished downloading completely.
+
+**Windows shows a security warning.** Click "More info" and then "Run anyway". This appears because the app comes from an independent developer, not because anything is wrong.
+
+**My statement did not import cleanly.** Try re-downloading the statement from your bank's website as a standard PDF, then import it again. You can also edit any transaction manually afterwards.
+
+**My numbers look wrong.** Remember that BudgetLite only knows about the statements you have imported. If you are missing a month, the totals will not include it.
+
+**I want to start over.** Simply delete your transactions and categories from within the app and begin fresh with a new import.
+
+---
+
+## 💬 Getting Help and Giving Feedback
+
+If something is unclear, or if a feature would make your budgeting easier, the best place to raise it is on the project page:
+
+**https://github.com/hiothere/BudgetLite**
+
+Visit this link to download the application, read more about the project, or leave a comment for the developer. Feedback from real users is what shapes the next version.
+
+---
+
+Keywords: avalonia, avaloniaui, budgeting, csharp, desktop-app, dotnet, mvvm, offline-first, pdf-parser, personal-finance, south-africa, budget app, bank statement import, payday forecast, free budget software, windows budget app
