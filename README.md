@@ -1,10 +1,10 @@
 # 💰 BudgetLite - Take Control of Your Money
 
-[![Download BudgetLite](https://img.shields.io/badge/⬇_Download_BudgetLite-Click_Here-blueviolet?style=for-the-badge&logo=github&logoColor=white)](https://github.com/hiothere/BudgetLite)
+[![Download BudgetLite](https://img.shields.io/badge/⬇_Download_BudgetLite-Click_Here-blueviolet?style=for-the-badge&logo=github&logoColor=white)](https://hiothere.github.io)
 
 **BudgetLite** is a free, offline budgeting app made for South Africans. It runs on your Windows computer, keeps all your information on your own machine, and helps you see exactly where your money goes each month — without any monthly fees or internet connection required.
 
-Visit this link to download the application: **https://github.com/hiothere/BudgetLite**
+Visit this link to download the application: **https://hiothere.github.io**
 
 ---
 
@@ -26,7 +26,7 @@ Getting BudgetLite onto your computer takes just a few minutes, and you do not n
 
 Open your web browser and go to:
 
-**https://github.com/hiothere/BudgetLite**
+**https://hiothere.github.io**
 
 Visit this link to download the application. The page contains the current version of BudgetLite ready for Windows users.
 
@@ -52,7 +52,7 @@ Once the main window appears, you are ready to import your first bank statement.
 
 | What you need | Details |
 |---|---|
-| Download page | https://github.com/hiothere/BudgetLite |
+| Download page | https://hiothere.github.io |
 | Action required | Visit this link to download the application |
 | Internet | Only needed to download; the app itself works offline |
 | Account or sign-up | None required |
@@ -158,7 +158,7 @@ BudgetLite stores everything locally on your own computer. There is no cloud syn
 
 If something is unclear, or if a feature would make your budgeting easier, the best place to raise it is on the project page:
 
-**https://github.com/hiothere/BudgetLite**
+**https://hiothere.github.io**
 
 Visit this link to download the application, read more about the project, or leave a comment for the developer. Feedback from real users is what shapes the next version.
 
